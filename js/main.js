@@ -19,7 +19,197 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyEmail();
   initScrollReveal();
   initFooterYear();
+  initStarField();
+  initLazyVideos();
+  initDataRotator();
 });
+
+/* ==========================================================================
+   SEÇÃO INTEGRAÇÕES & DADOS
+   O badge central alterna entre as tecnologias usadas nas integrações.
+   ========================================================================== */
+const DATA_FLOWS = [
+  'APIs REST',
+  'SOAP',
+  'SQL',
+  'Webhooks',
+  'FastAPI',
+  'Spring Boot',
+  'OAuth2 / OIDC',
+  'GraphQL',
+  'n8n',
+  'SCPI / TCP'
+];
+
+function initDataRotator() {
+  const el = document.querySelector('[data-rotator]');
+  if (!el || prefersReducedMotion()) return;
+
+  let index = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    el.classList.add('is-swapping');
+    setTimeout(() => {
+      index = (index + 1) % DATA_FLOWS.length;
+      el.textContent = DATA_FLOWS[index];
+      el.classList.remove('is-swapping');
+    }, 350);
+  }, 2800);
+}
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ==========================================================================
+   FUNDO ESPACIAL — CAMPO DE ESTRELAS
+   Versão em canvas 2D (sem Three.js) do fundo do tema space-portfolio:
+   pontos distribuídos numa esfera de raio 1.2, girando lentamente e
+   projetados em perspectiva a partir de uma câmera em z = 1 (FOV 75°).
+   ========================================================================== */
+function initStarField() {
+  const canvas = document.getElementById('star-canvas');
+  const ctx = canvas && canvas.getContext('2d');
+  if (!ctx) return;
+
+  const RADIUS = 1.2;
+  const CAMERA_Z = 1;
+  const FOCAL = 1 / Math.tan((75 * Math.PI / 180) / 2);
+  const STAR_SIZE = 0.002; // tamanho do ponto em unidades do mundo
+  const count = window.innerWidth < 768 ? 900 : 1700;
+
+  // Distribuição uniforme dentro da esfera
+  const stars = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const r = RADIUS * Math.cbrt(Math.random());
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    stars[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    stars[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    stars[i * 3 + 2] = r * Math.cos(phi);
+  }
+
+  let width = 0;
+  let height = 0;
+  let rotX = 0;
+  let rotY = 0;
+  let lastTime = 0;
+  const tilt = Math.PI / 4; // rotação do grupo no eixo Z
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Área visível real (sem a barra de rolagem), igual ao tamanho CSS do canvas
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    // Escala pelo tamanho efetivo do buffer, evitando sobra de pixel pelo arredondamento
+    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+  };
+
+  const draw = () => {
+    // Limpa o buffer inteiro em pixels do dispositivo; limpar em pixels CSS deixava
+    // a última linha/coluna sem limpar em escalas como 125%, e as estrelas que
+    // passavam pela borda deixavam um rastro pontilhado à direita e embaixo.
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    ctx.fillStyle = '#ffffff';
+    const half = height / 2;
+    const cx = Math.cos(rotX), sx = Math.sin(rotX);
+    const cy = Math.cos(rotY), sy = Math.sin(rotY);
+    const cz = Math.cos(tilt), sz = Math.sin(tilt);
+
+    for (let i = 0; i < count; i++) {
+      let x = stars[i * 3];
+      let y = stars[i * 3 + 1];
+      let z = stars[i * 3 + 2];
+
+      // Rotação X
+      let y1 = y * cx - z * sx;
+      let z1 = y * sx + z * cx;
+      // Rotação Y
+      let x2 = x * cy + z1 * sy;
+      let z2 = -x * sy + z1 * cy;
+      // Inclinação do grupo (Z)
+      const x3 = x2 * cz - y1 * sz;
+      const y3 = x2 * sz + y1 * cz;
+
+      const depth = CAMERA_Z - z2;
+      if (depth < 0.1) continue;
+
+      const scale = (FOCAL * half) / depth;
+      const px = width / 2 + x3 * scale;
+      const py = half - y3 * scale;
+      if (px < 0 || px > width || py < 0 || py > height) continue;
+
+      const size = Math.min(Math.max(STAR_SIZE * scale, 0.6), 2.6);
+      ctx.globalAlpha = Math.min(1, 0.35 + 0.4 / depth);
+      ctx.fillRect(px, py, size, size);
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const tick = (time) => {
+    const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.1) : 0;
+    lastTime = time;
+    rotX -= delta / 10;
+    rotY -= delta / 15;
+    draw();
+    requestAnimationFrame(tick);
+  };
+
+  resize();
+  window.addEventListener('resize', () => {
+    resize();
+    draw();
+  }, { passive: true });
+
+  if (prefersReducedMotion()) {
+    draw(); // fundo estático para quem prefere menos movimento
+  } else {
+    requestAnimationFrame(tick);
+  }
+}
+
+/* ==========================================================================
+   VÍDEOS DE FUNDO (buraco negro, stack, segurança)
+   Só carregam quando estão perto da área visível, e nunca para quem
+   prefere movimento reduzido — mantém o carregamento inicial leve.
+   ========================================================================== */
+function initLazyVideos() {
+  const videos = document.querySelectorAll('video[data-lazy-video]');
+  if (!videos.length || prefersReducedMotion()) return;
+
+  const load = (video) => {
+    video.querySelectorAll('source[data-src]').forEach(source => {
+      source.src = source.dataset.src;
+      source.removeAttribute('data-src');
+    });
+    video.load();
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(video => {
+      load(video);
+      video.play().catch(() => {});
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        if (video.querySelector('source[data-src]')) load(video);
+        video.play().catch(() => {});
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
+  }, { rootMargin: '200px 0px' });
+
+  videos.forEach(video => observer.observe(video));
+}
 
 /* ==========================================================================
    LINKS DOS PROJETOS (GITHUB & DEMO)
@@ -460,7 +650,7 @@ function initProjectModals() {
       <div class="modal-description">${data.sections.map(renderSection).join('')}</div>
       <div class="modal-techs">
         <span class="modal-techs-label">Tecnologias utilizadas</span>
-        <ul class="chip-list">${data.techs.map(t => `<li class="chip chip--green">${t}</li>`).join('')}</ul>
+        <ul class="chip-list">${data.techs.map(t => `<li class="chip chip--accent">${t}</li>`).join('')}</ul>
       </div>
     `;
 

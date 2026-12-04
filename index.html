@@ -7,7 +7,7 @@
   <meta name="description" content="Portfólio de Ronaldo Melo — Desenvolvedor Full Stack e Analista de Sistemas em Maceió/AL. Aplicações web, APIs, integração de sistemas e automações com IA usando Python, Java, Spring Boot, TypeScript, Angular, React e Vue.">
   <meta name="keywords" content="Desenvolvedor Full Stack, Analista de Sistemas, Engenheiro de Software, Python, Java, Spring Boot, FastAPI, Angular, React, Vue, TypeScript, Integrações, Automação, IA, LLM, Maceió, Alagoas">
   <meta name="author" content="Ronaldo de Melo Sabino Filho">
-  <meta name="theme-color" content="#080c14">
+  <meta name="theme-color" content="#030014">
   <link rel="canonical" href="https://ronaldo.dev">
 
   <script>document.documentElement.classList.add('js');</script>
@@ -18,14 +18,14 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
   <!-- Google Fonts (carregamento não bloqueante) -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
 
   <!-- Preload da imagem LCP do Hero -->
   <link rel="preload" as="image" href="imgs/profile.webp" type="image/webp" fetchpriority="high">
 
   <!-- Main Custom CSS -->
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=8">
 
   <!-- FontAwesome (carregamento diferido) -->
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -91,22 +91,15 @@
 
   <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
 
-  <!-- Ambient Glow Background Orbs -->
-  <div class="glow-orb glow-orb--1" aria-hidden="true"></div>
-  <div class="glow-orb glow-orb--2" aria-hidden="true"></div>
-  <div class="glow-orb glow-orb--3" aria-hidden="true"></div>
+  <!-- Fundo espacial: campo de estrelas em rotação (js/main.js) -->
+  <canvas id="star-canvas" class="star-canvas" aria-hidden="true"></canvas>
 
   <!-- Header / Navigation -->
   <header class="header">
     <div class="container header-container">
-      <a href="#home" class="brand-logo" aria-label="RONALDO.DEV - Início">
-        <svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
-          <rect width="100" height="100" rx="20" fill="#0d131f"/>
-          <path d="M25 70V30h22c7 0 13 4 13 11s-6 11-13 11H25" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M42 52l18 18" stroke="#22c55e" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <circle cx="72" cy="30" r="6" fill="#00ff66"/>
-        </svg>
-        <span>RONALDO<span class="dot">.DEV</span></span>
+      <a href="#home" class="brand-logo" aria-label="Ronaldo Melo - Início">
+        <img src="assets/space/logo.png" alt="" class="brand-logo-img" width="70" height="70" draggable="false">
+        <span class="brand-name">Ronaldo Melo</span>
       </a>
 
       <nav aria-label="Navegação principal">
@@ -146,19 +139,22 @@
 
   <!-- ===================== HERO ===================== -->
   <section id="home" class="hero-section">
+    <video class="space-video hero-blackhole" muted loop playsinline preload="none" aria-hidden="true" data-lazy-video>
+      <source data-src="assets/videos/blackhole.webm" type="video/webm">
+    </video>
     <div class="container">
       <div class="hero-grid">
 
         <div class="hero-content">
           <div class="pill-badge">
-            <span class="status-dot"></span>
-            <span>Full Stack · Integrações · IA</span>
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            <span class="welcome-text">Full Stack · Integrações · IA</span>
           </div>
 
           <p class="hero-greeting">// Olá, eu sou <strong>Ronaldo Melo</strong></p>
 
           <h1 class="hero-title">
-            Desenvolvedor Full Stack construindo <span class="neon-text">aplicações web</span>, <span class="neon-text">integrações</span> e soluções com <span class="neon-text">IA</span>.
+            Desenvolvedor Full Stack construindo <span class="gradient-text">aplicações web</span>, <span class="gradient-text">integrações</span> e soluções com <span class="gradient-text">IA</span>.
           </h1>
 
           <p class="hero-roles" aria-label="Cargos">
@@ -249,9 +245,9 @@
   <section id="sobre">
     <div class="container">
       <div class="about-grid">
-        <div class="about-text reveal">
-          <span class="pill-badge">Sobre mim</span>
-          <h2>Do requisito ao deploy, com <span class="neon-text">visão de negócio</span>.</h2>
+        <div class="about-text reveal reveal--left">
+          <span class="pill-badge"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="welcome-text">Sobre mim</span></span>
+          <h2>Do requisito ao deploy, com <span class="gradient-text">visão de negócio</span>.</h2>
           <p>
             Sou <strong>Desenvolvedor Full Stack</strong> com experiência em aplicações web, APIs, integração de sistemas e automação de processos — incluindo soluções baseadas em <strong>Inteligência Artificial</strong>. Atuo do frontend ao backend, passando por modelagem de dados e integração entre plataformas.
           </p>
@@ -263,7 +259,7 @@
           </p>
         </div>
 
-        <aside class="facts-card reveal" aria-label="Resumo rápido">
+        <aside class="facts-card reveal reveal--right" aria-label="Resumo rápido">
           <div class="fact-row">
             <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
             <div>
@@ -343,19 +339,23 @@
   </section>
 
   <!-- ===================== STACK ===================== -->
-  <section id="competencias" class="section-alt">
+  <section id="competencias" class="section-alt stack-section">
+    <video class="space-video stack-video" muted loop playsinline preload="none" aria-hidden="true" data-lazy-video>
+      <source data-src="assets/videos/skills-bg.webm" type="video/webm">
+    </video>
     <div class="container">
-      <div class="section-header reveal">
-        <span class="pill-badge">Stack & Competências</span>
-        <h2 class="section-title">Ferramentas do meu <span class="neon-text">dia a dia</span></h2>
+      <div class="section-header reveal reveal--top">
+        <span class="pill-badge"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="welcome-text">Stack & Competências</span></span>
+        <h2 class="section-title">Ferramentas do meu <span class="gradient-text">dia a dia</span></h2>
         <p class="section-subtitle">Tecnologias que uso em produção — do banco de dados à interface, passando por integrações, testes e IA.</p>
+        <p class="accent-text">Do requisito ao deploy, sem perder nenhum detalhe.</p>
       </div>
 
       <div class="stack-grid">
         <div class="stack-card reveal">
           <div class="stack-card-head"><i class="fa-solid fa-code" aria-hidden="true"></i><h3>Linguagens</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">Java</li><li class="chip chip--green">Python</li><li class="chip chip--green">TypeScript</li>
+            <li class="chip chip--accent">Java</li><li class="chip chip--accent">Python</li><li class="chip chip--accent">TypeScript</li>
             <li class="chip">JavaScript</li><li class="chip">SQL</li><li class="chip">HTML</li><li class="chip">CSS</li>
           </ul>
         </div>
@@ -363,16 +363,16 @@
         <div class="stack-card stack-card--wide reveal">
           <div class="stack-card-head"><i class="fa-solid fa-server" aria-hidden="true"></i><h3>Back-end</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">Spring Boot</li><li class="chip">Spring Security</li><li class="chip">JPA / Hibernate</li>
-            <li class="chip chip--green">FastAPI</li><li class="chip">SQLModel</li><li class="chip">SQLAlchemy</li>
-            <li class="chip">Node.js</li><li class="chip chip--green">APIs REST</li><li class="chip">GraphQL</li><li class="chip">Microsserviços</li>
+            <li class="chip chip--accent">Spring Boot</li><li class="chip">Spring Security</li><li class="chip">JPA / Hibernate</li>
+            <li class="chip chip--accent">FastAPI</li><li class="chip">SQLModel</li><li class="chip">SQLAlchemy</li>
+            <li class="chip">Node.js</li><li class="chip chip--accent">APIs REST</li><li class="chip">GraphQL</li><li class="chip">Microsserviços</li>
           </ul>
         </div>
 
         <div class="stack-card reveal">
           <div class="stack-card-head"><i class="fa-solid fa-display" aria-hidden="true"></i><h3>Front-end</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">Angular</li><li class="chip chip--green">React</li><li class="chip chip--green">Vue 3</li>
+            <li class="chip chip--accent">Angular</li><li class="chip chip--accent">React</li><li class="chip chip--accent">Vue 3</li>
             <li class="chip">React Native</li><li class="chip">Vuetify</li><li class="chip">TanStack Query</li><li class="chip">Streamlit</li>
           </ul>
         </div>
@@ -380,7 +380,7 @@
         <div class="stack-card reveal">
           <div class="stack-card-head"><i class="fa-solid fa-database" aria-hidden="true"></i><h3>Bancos de Dados</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">PostgreSQL</li><li class="chip">SQL Server</li><li class="chip">Oracle PL/SQL</li>
+            <li class="chip chip--accent">PostgreSQL</li><li class="chip">SQL Server</li><li class="chip">Oracle PL/SQL</li>
             <li class="chip">SQLite</li><li class="chip">Supabase</li><li class="chip">PostGIS</li><li class="chip">Flyway</li><li class="chip">Alembic</li>
           </ul>
         </div>
@@ -388,16 +388,16 @@
         <div class="stack-card reveal">
           <div class="stack-card-head"><i class="fa-brands fa-docker" aria-hidden="true"></i><h3>Cloud & DevOps</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">Docker</li><li class="chip">Docker Compose</li><li class="chip">Vite</li><li class="chip">Maven</li>
-            <li class="chip">Vercel</li><li class="chip">Cloudflare</li><li class="chip">Azure DevOps</li><li class="chip chip--green">Git</li><li class="chip">Git Flow</li>
+            <li class="chip chip--accent">Docker</li><li class="chip">Docker Compose</li><li class="chip">Vite</li><li class="chip">Maven</li>
+            <li class="chip">Vercel</li><li class="chip">Cloudflare</li><li class="chip">Azure DevOps</li><li class="chip chip--accent">Git</li><li class="chip">Git Flow</li>
           </ul>
         </div>
 
         <div class="stack-card stack-card--wide reveal">
           <div class="stack-card-head"><i class="fa-solid fa-robot" aria-hidden="true"></i><h3>Inteligência Artificial & Automação</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">LLMs</li><li class="chip">LangChain</li><li class="chip">OpenRouter</li><li class="chip chip--green">Groq</li>
-            <li class="chip chip--green">Gemini API</li><li class="chip">Google AI Studio</li><li class="chip chip--green">n8n</li><li class="chip">RPA</li>
+            <li class="chip chip--accent">LLMs</li><li class="chip">LangChain</li><li class="chip">OpenRouter</li><li class="chip chip--accent">Groq</li>
+            <li class="chip chip--accent">Gemini API</li><li class="chip">Google AI Studio</li><li class="chip chip--accent">n8n</li><li class="chip">RPA</li>
             <li class="chip">Orquestração de IA</li><li class="chip">Automação de Processos</li><li class="chip">Provas de Conceito</li>
           </ul>
         </div>
@@ -405,7 +405,7 @@
         <div class="stack-card reveal">
           <div class="stack-card-head"><i class="fa-solid fa-network-wired" aria-hidden="true"></i><h3>Integrações & Protocolos</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">HTTP/REST</li><li class="chip">SOAP</li><li class="chip">Webhooks</li><li class="chip chip--green">OAuth</li>
+            <li class="chip chip--accent">HTTP/REST</li><li class="chip">SOAP</li><li class="chip">Webhooks</li><li class="chip chip--accent">OAuth</li>
             <li class="chip">OIDC</li><li class="chip">SSO</li><li class="chip">SCPI</li><li class="chip">TCP</li><li class="chip">PyVISA</li>
             <li class="chip">OpenAPI/Swagger</li><li class="chip">Postman</li>
           </ul>
@@ -414,7 +414,7 @@
         <div class="stack-card reveal">
           <div class="stack-card-head"><i class="fa-solid fa-vial-circle-check" aria-hidden="true"></i><h3>Testes & Qualidade</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">JUnit</li><li class="chip chip--green">Pytest</li><li class="chip">Vitest</li><li class="chip chip--green">Playwright</li>
+            <li class="chip chip--accent">JUnit</li><li class="chip chip--accent">Pytest</li><li class="chip">Vitest</li><li class="chip chip--accent">Playwright</li>
             <li class="chip">Unitários</li><li class="chip">Integração</li><li class="chip">E2E</li><li class="chip">Ruff</li>
           </ul>
         </div>
@@ -422,8 +422,8 @@
         <div class="stack-card reveal">
           <div class="stack-card-head"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><h3>Modelagem & Metodologias</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">UML</li><li class="chip">BPMN</li><li class="chip">Modelagem de Domínio</li><li class="chip">Modelagem de Dados</li>
-            <li class="chip">Levantamento de Requisitos</li><li class="chip chip--green">Scrum</li><li class="chip">Kanban</li>
+            <li class="chip chip--accent">UML</li><li class="chip">BPMN</li><li class="chip">Modelagem de Domínio</li><li class="chip">Modelagem de Dados</li>
+            <li class="chip">Levantamento de Requisitos</li><li class="chip chip--accent">Scrum</li><li class="chip">Kanban</li>
           </ul>
         </div>
 
@@ -438,7 +438,7 @@
         <div class="stack-card stack-card--full reveal">
           <div class="stack-card-head"><i class="fa-solid fa-toolbox" aria-hidden="true"></i><h3>Ferramentas de Desenvolvimento & Design</h3></div>
           <ul class="chip-list">
-            <li class="chip chip--green">Claude Code</li><li class="chip">Cursor</li><li class="chip">Antigravity</li><li class="chip">Figma</li><li class="chip">Stitch</li>
+            <li class="chip chip--accent">Claude Code</li><li class="chip">Cursor</li><li class="chip">Antigravity</li><li class="chip">Figma</li><li class="chip">Stitch</li>
             <li class="chip">Jira</li><li class="chip">Notion</li><li class="chip">Miro</li><li class="chip">Power BI</li>
             <li class="chip">Cytoscape.js</li><li class="chip">Mermaid</li><li class="chip">Lucide</li>
           </ul>
@@ -447,12 +447,41 @@
     </div>
   </section>
 
+  <!-- ===================== INTEGRAÇÕES & DADOS ===================== -->
+  <section id="integracoes" class="data-section" aria-labelledby="data-title">
+    <h2 id="data-title" class="data-title reveal reveal--top">Integrações <span class="gradient-text">&amp;</span> dados.</h2>
+
+    <div class="data-hub">
+      <div class="hub-core" aria-hidden="true">
+        <span class="hub-ring"></span>
+        <span class="hub-ring hub-ring--outer"></span>
+        <i class="fa-solid fa-plug"></i>
+      </div>
+      <!-- Tecnologias de integração que alternam a cada poucos segundos (js/main.js) -->
+      <span class="pill-badge data-flow-badge" aria-hidden="true">
+        <span class="welcome-text" data-rotator>APIs REST</span>
+      </span>
+      <p class="visually-hidden">Tecnologias de integração: APIs REST, SOAP, SQL, Webhooks, FastAPI, Spring Boot, OAuth2 / OIDC, GraphQL, n8n e SCPI / TCP.</p>
+    </div>
+
+    <div class="data-caption">
+      <p class="accent-text">Conecto sistemas que não nasceram para conversar — mesmo sem documentação.</p>
+      <ul class="chip-list data-points" aria-label="Sistemas que já integrei">
+        <li class="chip chip--accent">TOTVS Winthor</li><li class="chip">Protheus</li><li class="chip">Sankhya</li><li class="chip chip--accent">Orquestra BPMS</li><li class="chip">SEFAZ-AL</li><li class="chip">Analisadores ópticos</li><li class="chip chip--accent">Groq &amp; Gemini</li><li class="chip">Pipefy</li>
+      </ul>
+    </div>
+
+    <video class="space-video data-video" muted loop playsinline preload="none" aria-hidden="true" data-lazy-video>
+      <source data-src="assets/videos/encryption-bg.webm" type="video/webm">
+    </video>
+  </section>
+
   <!-- ===================== EXPERIÊNCIA ===================== -->
   <section id="trajetoria">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="pill-badge">Experiência Profissional</span>
-        <h2 class="section-title">Minha <span class="neon-text">Trajetória</span></h2>
+      <div class="section-header reveal reveal--top">
+        <span class="pill-badge"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="welcome-text">Experiência Profissional</span></span>
+        <h2 class="section-title">Minha <span class="gradient-text">Trajetória</span></h2>
         <p class="section-subtitle">Da sustentação de ERPs ao desenvolvimento full stack de sistemas industriais e plataformas com IA.</p>
       </div>
 
@@ -474,7 +503,7 @@
               <li>Backend de uma <strong>plataforma de recrutamento e seleção</strong> (Java/Spring Boot, multi-tenant e auditoria LGPD).</li>
             </ul>
             <ul class="chip-list chip-list--sm" aria-label="Tecnologias">
-              <li class="chip chip--green">Python</li><li class="chip chip--green">Java</li><li class="chip">Spring Boot</li><li class="chip">Vue 3</li><li class="chip">Angular</li><li class="chip">PostgreSQL</li>
+              <li class="chip chip--accent">Python</li><li class="chip chip--accent">Java</li><li class="chip">Spring Boot</li><li class="chip">Vue 3</li><li class="chip">Angular</li><li class="chip">PostgreSQL</li>
             </ul>
           </article>
         </li>
@@ -495,7 +524,7 @@
               <li>Arquitetura de integrações entre sistemas corporativos e <strong>SSO/OAuth</strong>.</li>
             </ul>
             <ul class="chip-list chip-list--sm" aria-label="Tecnologias">
-              <li class="chip chip--green">REST/SOAP</li><li class="chip">SQL Server</li><li class="chip">OAuth/SSO</li><li class="chip">Azure DevOps</li>
+              <li class="chip chip--accent">REST/SOAP</li><li class="chip">SQL Server</li><li class="chip">OAuth/SSO</li><li class="chip">Azure DevOps</li>
             </ul>
           </article>
         </li>
@@ -516,7 +545,7 @@
               <li>Automações em Python que substituíram processos manuais e <strong>economizaram horas de trabalho</strong> dos usuários.</li>
             </ul>
             <ul class="chip-list chip-list--sm" aria-label="Tecnologias">
-              <li class="chip chip--green">Python</li><li class="chip">SQL</li><li class="chip">REST</li><li class="chip">Streamlit</li>
+              <li class="chip chip--accent">Python</li><li class="chip">SQL</li><li class="chip">REST</li><li class="chip">Streamlit</li>
             </ul>
           </article>
         </li>
@@ -544,9 +573,9 @@
   <!-- ===================== PROJETOS ===================== -->
   <section id="projetos" class="section-alt">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="pill-badge">Portfólio de Soluções</span>
-        <h2 class="section-title">Projetos de <span class="neon-text">Destaque</span></h2>
+      <div class="section-header reveal reveal--top">
+        <span class="pill-badge"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="welcome-text">Portfólio de Soluções</span></span>
+        <h2 class="section-title">Projetos de <span class="gradient-text">Destaque</span></h2>
         <p class="section-subtitle">Sistemas profissionais, soluções premiadas em hackathon, ferramentas open-source e automações com impacto real.</p>
       </div>
 
@@ -573,7 +602,7 @@
             <h3 class="project-title">VoiceMatch.Ai</h3>
             <p class="project-desc">Plataforma de recrutamento com a Íris, agente de IA que conduz entrevistas por voz e gera avaliações para candidatos e scorecards para recrutadores.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip chip--green">FastAPI</li><li class="chip chip--green">Groq LLMs</li><li class="chip">React / TS</li><li class="chip">PostgreSQL</li><li class="chip">Docker</li>
+              <li class="chip chip--accent">FastAPI</li><li class="chip chip--accent">Groq LLMs</li><li class="chip">React / TS</li><li class="chip">PostgreSQL</li><li class="chip">Docker</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -598,7 +627,7 @@
             <h3 class="project-title">Mermaid Class Graph Explorer</h3>
             <p class="project-desc">Transforma diagramas de classes Mermaid estáticos em grafos interativos para explorar arquiteturas e relacionamentos entre classes.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip chip--green">React 19</li><li class="chip chip--green">TypeScript</li><li class="chip">Cytoscape.js</li><li class="chip">Vite</li><li class="chip">Vitest</li>
+              <li class="chip chip--accent">React 19</li><li class="chip chip--accent">TypeScript</li><li class="chip">Cytoscape.js</li><li class="chip">Vite</li><li class="chip">Vitest</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -623,7 +652,7 @@
             <h3 class="project-title">Economiza.Ai Alagoas</h3>
             <p class="project-desc">App mobile de pesquisa de preços de supermercados com dados públicos da SEFAZ-AL, geolocalização e assistente de IA.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip chip--green">React Native</li><li class="chip chip--green">FastAPI</li><li class="chip">PostGIS</li><li class="chip">Gemini API</li>
+              <li class="chip chip--accent">React Native</li><li class="chip chip--accent">FastAPI</li><li class="chip">PostGIS</li><li class="chip">Gemini API</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -648,7 +677,7 @@
             <h3 class="project-title">Sites e Landing Pages</h3>
             <p class="project-desc">Páginas de alta conversão para a <a href="https://www.rlconsultoriaempresarial.com.br/" target="_blank" rel="noopener noreferrer" class="inline-link">R&amp;L Consultoria Empresarial</a> e o setor imobiliário, com captação automática de leads.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip">HTML/CSS/JS</li><li class="chip chip--green">React / TS</li><li class="chip">Apps Script</li><li class="chip">Vercel</li>
+              <li class="chip">HTML/CSS/JS</li><li class="chip chip--accent">React / TS</li><li class="chip">Apps Script</li><li class="chip">Vercel</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -674,7 +703,7 @@
             <h3 class="project-title">Automação de Testes Ópticos</h3>
             <p class="project-desc">Aplicação web industrial para uma multinacional de telecom que controla analisadores de espectro óptico, executa testes em Mux/Demux DWDM e garante rastreabilidade por número de série.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip chip--green">FastAPI</li><li class="chip chip--green">Vue 3</li><li class="chip">PostgreSQL</li><li class="chip">PyVISA</li><li class="chip">Playwright</li>
+              <li class="chip chip--accent">FastAPI</li><li class="chip chip--accent">Vue 3</li><li class="chip">PostgreSQL</li><li class="chip">PyVISA</li><li class="chip">Playwright</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -700,7 +729,7 @@
             <h3 class="project-title">Plataforma de Recrutamento (ATS)</h3>
             <p class="project-desc">Plataforma de recrutamento e seleção para gestão de vagas, candidatos, formulários e processos seletivos.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip chip--green">Java 21</li><li class="chip chip--green">Spring Boot 3.4</li><li class="chip">Angular</li><li class="chip">PostgreSQL 16</li><li class="chip">Flyway</li>
+              <li class="chip chip--accent">Java 21</li><li class="chip chip--accent">Spring Boot 3.4</li><li class="chip">Angular</li><li class="chip">PostgreSQL 16</li><li class="chip">Flyway</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -726,7 +755,7 @@
             <h3 class="project-title">Sistema de Gestão de Clínica Médica</h3>
             <p class="project-desc">Backend de agendamento médico com arquitetura em camadas, Clean Code e Design Patterns para regras de agendamento, cancelamento e prontuários.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip chip--green">FastAPI</li><li class="chip">SQLAlchemy</li><li class="chip">PostgreSQL</li><li class="chip chip--green">Pytest</li><li class="chip">Docker</li>
+              <li class="chip chip--accent">FastAPI</li><li class="chip">SQLAlchemy</li><li class="chip">PostgreSQL</li><li class="chip chip--accent">Pytest</li><li class="chip">Docker</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -752,7 +781,7 @@
             <h3 class="project-title">Automação & Engenharia de Dados</h3>
             <p class="project-desc">Ferramentas em Python que automatizaram tarefas manuais e repetitivas da operação logística: geocodificação de endereços, padronização de planilhas e dashboards de onboarding.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip chip--green">Python</li><li class="chip">pandas</li><li class="chip">Tkinter</li><li class="chip">Streamlit</li><li class="chip">GraphQL</li>
+              <li class="chip chip--accent">Python</li><li class="chip">pandas</li><li class="chip">Tkinter</li><li class="chip">Streamlit</li><li class="chip">GraphQL</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -778,7 +807,7 @@
             <h3 class="project-title">Automações n8n</h3>
             <p class="project-desc">Webhooks com assinatura HMAC-SHA256 e PGP, sincronização híbrida via OAuth2 com checkpoint incremental e ETL multi-entidade.</p>
             <ul class="chip-list chip-list--sm">
-              <li class="chip chip--green">n8n</li><li class="chip">REST</li><li class="chip">OAuth2</li><li class="chip">HMAC-SHA256</li><li class="chip">PGP</li>
+              <li class="chip chip--accent">n8n</li><li class="chip">REST</li><li class="chip">OAuth2</li><li class="chip">HMAC-SHA256</li><li class="chip">PGP</li>
             </ul>
           </div>
           <div class="project-highlight">
@@ -798,9 +827,9 @@
   <!-- ===================== DESTAQUES ===================== -->
   <section id="destaques">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="pill-badge">Conquistas</span>
-        <h2 class="section-title">Reconhecimentos & <span class="neon-text">Destaques</span></h2>
+      <div class="section-header reveal reveal--top">
+        <span class="pill-badge"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="welcome-text">Conquistas</span></span>
+        <h2 class="section-title">Reconhecimentos & <span class="gradient-text">Destaques</span></h2>
       </div>
       <div class="destaques-grid">
         <div class="destaque-card reveal">
@@ -852,9 +881,9 @@
   <!-- ===================== FORMAÇÃO ===================== -->
   <section id="formacao" class="section-alt">
     <div class="container">
-      <div class="section-header reveal">
-        <span class="pill-badge">Educação & Aperfeiçoamento</span>
-        <h2 class="section-title"><span class="neon-text">Formação</span> & Certificações</h2>
+      <div class="section-header reveal reveal--top">
+        <span class="pill-badge"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="welcome-text">Educação & Aperfeiçoamento</span></span>
+        <h2 class="section-title"><span class="gradient-text">Formação</span> & Certificações</h2>
       </div>
 
       <div class="edu-grid">
@@ -917,8 +946,8 @@
   <section id="contato" class="contact-section">
     <div class="container">
       <div class="contact-card reveal">
-        <span class="pill-badge"><span class="status-dot"></span> Contato</span>
-        <h2 class="section-title">Vamos <span class="neon-text">construir algo</span> juntos?</h2>
+        <span class="pill-badge"><span class="status-dot"></span><span class="welcome-text">Disponível para novos projetos</span></span>
+        <h2 class="section-title">Vamos <span class="gradient-text">construir algo</span> juntos?</h2>
         <p class="section-subtitle">
           Estou aberto a oportunidades, projetos e desafios envolvendo desenvolvimento Full Stack, APIs, integração de sistemas, automação e Inteligência Artificial.
         </p>
@@ -952,14 +981,9 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="#home" class="brand-logo" aria-label="RONALDO.DEV - Voltar ao início">
-              <svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
-                <rect width="100" height="100" rx="20" fill="#0d131f"/>
-                <path d="M25 70V30h22c7 0 13 4 13 11s-6 11-13 11H25" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <path d="M42 52l18 18" stroke="#22c55e" stroke-width="7" stroke-linecap="round" fill="none"/>
-                <circle cx="72" cy="30" r="6" fill="#00ff66"/>
-              </svg>
-              <span>RONALDO<span class="dot">.DEV</span></span>
+            <a href="#home" class="brand-logo" aria-label="Ronaldo Melo - Voltar ao início">
+              <img src="assets/space/logo.png" alt="" class="brand-logo-img" width="70" height="70" draggable="false">
+              <span class="brand-name">Ronaldo Melo</span>
             </a>
             <p class="footer-tagline">Desenvolvedor Full Stack em Maceió/AL. Construo aplicações web, APIs, integrações entre sistemas e soluções com Inteligência Artificial.</p>
             <div class="footer-social">
@@ -1002,7 +1026,7 @@
         </div>
 
         <div class="footer-bottom">
-          <p>© <span id="current-year">2026</span> Ronaldo de Melo Sabino Filho. Feito com HTML, CSS &amp; JavaScript vanilla.</p>
+          <p>© <span id="current-year">2026</span> Ronaldo Melo. Feito com HTML, CSS &amp; JavaScript vanilla</p>
           <a href="#home" class="back-to-top">Voltar ao topo <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
         </div>
       </div>
@@ -1022,6 +1046,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=7" defer></script>
 </body>
 </html>
