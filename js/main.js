@@ -237,7 +237,7 @@ const PROJECTS_DATA = {
     title: 'Sistema de Automação de Testes de Componentes Ópticos',
     subtitle: 'Aplicação web industrial para uma multinacional de telecomunicações — Instituto Vertex',
     label: 'PROFISSIONAL · SISTEMA INDUSTRIAL',
-    techs: ['Python', 'FastAPI', 'SQLModel', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'PyVISA', 'SCPI/TCP', 'pandas', 'Vue 3', 'TypeScript', 'Vuetify', 'TanStack Query', 'Docker', 'Playwright', 'Azure AD (OIDC)'],
+    techs: ['Python', 'FastAPI', 'Uvicorn', 'SQLModel', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'PyVISA', 'SCPI/TCP', 'pandas', 'Vue 3', 'TypeScript', 'Vuetify', 'TanStack Query', 'Docker', 'Rancher Desktop', 'Nginx', 'PowerShell', 'Playwright', 'Azure AD (OIDC)'],
     sections: [
       {
         title: 'O contexto',
@@ -254,6 +254,8 @@ const PROJECTS_DATA = {
           'Evoluí a <strong>configuração dos testes</strong>: tolerâncias mínimas e máximas de perda de inserção e desvio de frequência em diferentes níveis, campos personalizados por produto e faixas de canais repetidas;',
           'Implementei o gerenciamento de <strong>analisadores homologados</strong>, com identificação automática via SCPI, diagnóstico de conexão em etapas e rastreabilidade do equipamento usado em cada teste;',
           'Aprimorei a <strong>auditoria e integridade dos dados</strong>: responsáveis por alterações, justificativas para aprovações com ressalvas e correção de códigos de produto com migração de registros;',
+          'Planejei e executei o <strong>deploy em produção da versão 1.1.0</strong> num servidor Windows, com a API em containers Docker (Rancher Desktop) e o frontend servido pelo Nginx: <strong>8 migrations numa única transação</strong>, vinculando mais de <strong>2.600 registros históricos</strong> de testes aos montadores, sem perda de dados e com cerca de 1 minuto de API fora do ar. Antes, documentei o roteiro com ensaio sobre uma cópia do banco de produção, conferência por hash do pacote e procedimentos de rollback, um deles escrito para a TI do cliente executar sem a nossa equipe;',
+          'Corrigi uma <strong>falha de login</strong> que só aparecia com vários processos da API: o endereço de retorno ficava na memória de cada worker e passou a ficar na sessão do usuário. Com 4 workers, o erro foi de <strong>33 em 80 logins para nenhum</strong>;',
           'Desenvolvi um <strong>simulador de OSA baseado em SCPI</strong> para testes sem equipamento físico e validei os fluxos com testes automatizados em Playwright;',
           'Participei do planejamento técnico, avaliando viabilidade de histórias, estimando Story Points e apoiando a priorização do backlog no Notion.'
         ]
