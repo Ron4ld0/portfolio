@@ -265,7 +265,7 @@ const PROJECTS_DATA = {
 
   ats: {
     title: 'Plataforma de Recrutamento e Seleção (ATS)',
-    subtitle: 'Backend Java/Spring Boot multi-tenant — Instituto Vertex',
+    subtitle: 'Desenvolvimento full stack com Java/Spring Boot e Angular, multi-tenant — Instituto Vertex',
     label: 'PROFISSIONAL · PLATAFORMA WEB',
     techs: ['Java 21', 'Spring Boot 3.4', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'PostgreSQL 16', 'Flyway', 'Docker', 'JUnit', 'Springdoc OpenAPI', 'Angular', 'TypeScript'],
     sections: [
