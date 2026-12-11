@@ -400,9 +400,15 @@ section {
 }
 
 .brand-logo-img {
-  width: 56px;
-  height: 56px;
+  width: 42px;
+  height: 42px;
   user-select: none;
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.brand-logo:hover .brand-logo-img {
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.6));
+  transform: rotate(-8deg);
 }
 
 .brand-name {
